@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un regalo para ti</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <main class="escena">
+    <button class="regalo" id="regalo" aria-label="Levantar la tapa del regalo">
+      <svg class="escenario" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="recorte"><rect x="40" y="40" width="520" height="320" rx="10"/></clipPath>
+
+          <linearGradient id="carton" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#AD8762"/>
+            <stop offset="1" stop-color="#4E3B28"/>
+          </linearGradient>
+          <linearGradient id="satinV" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d79bab"/>
+            <stop offset=".25" stop-color="#f3cfd8"/>
+            <stop offset=".5" stop-color="#e8b0be"/>
+            <stop offset=".8" stop-color="#f0c6d0"/>
+            <stop offset="1" stop-color="#cf8fa1"/>
+          </linearGradient>
+          <linearGradient id="satinH" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d79bab"/>
+            <stop offset=".25" stop-color="#f3cfd8"/>
+            <stop offset=".5" stop-color="#e8b0be"/>
+            <stop offset=".8" stop-color="#f0c6d0"/>
+            <stop offset="1" stop-color="#cf8fa1"/>
+          </linearGradient>
+          <linearGradient id="satinLazo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F2B9C8"/>
+            <stop offset=".5" stop-color="#EA8EA6"/>
+            <stop offset="1" stop-color="#E26384"/>
+          </linearGradient>
+
+          <filter id="textura" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/>
+          </filter>
+          <filter id="sombraCinta" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity=".3"/>
+          </filter>
+          <filter id="sombraMono" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".35"/>
+          </filter>
+          <filter id="suave"><feGaussianBlur stdDeviation="1.6"/></filter>
+
+          <!-- Medio moño (izquierdo), centro en x=200 -->
+          <g id="medio">
+            <path d="M190 196 C166 150 120 124 90 140 C78 176 94 216 134 232 C164 240 184 226 192 212 Z"/>
+            <path d="M192 222 C186 256 160 286 124 306 L160 309 L158 334 C186 312 212 280 220 236 Z"/>
+          </g>
+          <path id="pliegue" d="M186 204 C160 176 130 160 104 164"/>
+          <path id="brillo" d="M172 164 C154 146 134 140 114 148"/>
+          <clipPath id="piso"><rect x="62" y="62" width="476" height="276" rx="3"/></clipPath>
+          <linearGradient id="sombraArriba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sombraIzq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sombraDer" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sombraAbajo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <filter id="difumina" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="sombraFoto" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/>
+          </filter>
+          <linearGradient id="foto0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f2"/><stop offset="1" stop-color="#f6e3c8"/></linearGradient>
+          <linearGradient id="foto1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d9d0"/><stop offset="1" stop-color="#e8b7a8"/></linearGradient>
+          <linearGradient id="foto2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5e8d0"/><stop offset="1" stop-color="#a9c8a0"/></linearGradient>
+          <linearGradient id="foto3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d9f0"/><stop offset="1" stop-color="#b9a8d6"/></linearGradient>
+          <radialGradient id="luz" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd980" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#ffcf6a" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Esquina doblada de la hoja -->
+          <clipPath id="solapa"><path d="M88.6 0 L140.6 52 L88.6 52 Z"/></clipPath>
+          <linearGradient id="brilloSolapa" gradientUnits="userSpaceOnUse" x1="114.6" y1="26" x2="88.6" y2="52">
+            <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".16"/>
+          </linearGradient>
+        </defs>
+
+        <g class="conjunto">
+        <!-- Caja de abajo (poco profunda) -->
+        <g class="base">
+          <rect x="46" y="46" width="508" height="308" rx="8" fill="url(#carton)"/>
+          <rect x="47" y="47" width="506" height="306" rx="7" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <rect x="62" y="62" width="476" height="276" rx="3" fill="#f4e6e0"/>
+          <!-- Luz que palpita detrás de la hoja -->
+          <g clip-path="url(#piso)" pointer-events="none">
+            <ellipse class="luz-hoja" cx="300" cy="200" rx="235" ry="160" fill="url(#luz)"/>
+          </g>
+          <!-- La hoja: se ve por el lado blanco; la esquina doblada deja ver el acta -->
+          <g class="hoja" data-giro="-3" transform="rotate(-3 300 200) translate(229.7 75)">
+            <path d="M0 0 H88.6 L140.6 52 V250 H0 Z" fill="#fffdf8" filter="url(#sombraFoto)"/>
+            <g filter="url(#sombraFoto)">
+              <g clip-path="url(#solapa)">
+                <image href="acta.jpeg" width="140.6" height="250" preserveAspectRatio="none" transform="matrix(0 -1 1 0 88.6 52)"/>
+                <rect x="88.6" y="0" width="52" height="52" fill="url(#brilloSolapa)"/>
+              </g>
+            </g>
+            <path d="M88.6 0 L140.6 52" stroke="#000" stroke-opacity=".1" stroke-width=".8" fill="none"/>
+          </g>
+          <g id="fotos"></g>
+          <g clip-path="url(#piso)" pointer-events="none">
+            <path d="M110 285 C220 250 310 300 430 262" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="2"/>
+            <path d="M100 140 C200 172 330 110 500 150" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="2"/>
+            <rect x="62" y="62" width="476" height="30" fill="url(#sombraArriba)"/>
+            <rect x="62" y="62" width="30" height="276" fill="url(#sombraIzq)"/>
+            <rect x="508" y="62" width="30" height="276" fill="url(#sombraDer)"/>
+            <rect x="62" y="318" width="476" height="20" fill="url(#sombraAbajo)"/>
+          </g>
+          <rect x="62" y="62" width="476" height="276" rx="3" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+        </g>
+
+        <!-- Tapa -->
+        <g class="tapa">
+        <rect class="sombra-tapa" x="48" y="54" width="520" height="320" rx="14" fill="#000" filter="url(#difumina)"/>
+        <rect x="40" y="40" width="520" height="320" rx="10" fill="url(#carton)"/>
+        <rect x="40" y="40" width="520" height="320" rx="10" filter="url(#textura)" opacity=".18" clip-path="url(#recorte)"/>
+        <!-- Canto de la tapa -->
+        <rect x="41.5" y="41.5" width="517" height="317" rx="9" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
+        <rect x="56" y="56" width="488" height="288" rx="5" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
+
+        <!-- Cintas de satín -->
+        <g clip-path="url(#recorte)">
+          <g filter="url(#sombraCinta)">
+            <rect x="265" y="30" width="70" height="340" fill="url(#satinV)"/>
+            <rect x="30" y="165" width="540" height="70" fill="url(#satinH)"/>
+          </g>
+          <rect x="265" y="165" width="70" height="70" fill="#e8b0be"/>
+        </g>
+
+        <!-- Moño -->
+        <g filter="url(#sombraMono)">
+          <g transform="translate(100 0)" fill="url(#satinLazo)" stroke="#a9657a" stroke-width="1.5" stroke-linejoin="round"><use href="#medio"/></g>
+          <g transform="translate(500 0) scale(-1 1)" fill="url(#satinLazo)" stroke="#a9657a" stroke-width="1.5" stroke-linejoin="round"><use href="#medio"/></g>
+        </g>
+        <g fill="none" stroke="#a9657a" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" filter="url(#suave)">
+          <g transform="translate(100 0)"><use href="#pliegue"/></g>
+          <g transform="translate(500 0) scale(-1 1)"><use href="#pliegue"/></g>
+        </g>
+        <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" filter="url(#suave)">
+          <g transform="translate(100 0)"><use href="#brillo"/></g>
+          <g transform="translate(500 0) scale(-1 1)"><use href="#brillo"/></g>
+        </g>
+
+        <!-- Nudo -->
+        <g filter="url(#sombraMono)">
+          <rect x="276" y="176" width="48" height="48" rx="14" fill="url(#satinLazo)" stroke="#a9657a" stroke-width="1.5"/>
+        </g>
+        <path d="M288 195 V190 Q288 188 290 188 H300" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" filter="url(#suave)"/>
+        </g>
+        </g>
+      </svg>
+    </button>
+    <p class="pista">Toca el regalo</p>
+  </main>
+  <div class="visor" id="visor" aria-hidden="true">
+    <figure class="visor-acta" id="visorActa" hidden>
+      <img src="acta.jpeg" alt="Acta de matrimonio">
+    </figure>
+    <figure class="visor-tarjeta" id="visorTarjeta" hidden>
+      <h2 id="tarjetaTitulo"></h2>
+      <p id="tarjetaTexto"></p>
+    </figure>
+    <figure class="visor-marco" id="visorMarco">
+      <img id="visorImg" alt="">
+      <figcaption id="visorTexto"></figcaption>
+    </figure>
+  </div>
+  <!-- Aviso del inicio -->
+  <div class="aviso" id="aviso" role="status">
+    <div class="aviso-caja">
+      <svg class="aviso-telefono" viewBox="0 0 48 48" aria-hidden="true">
+        <g class="aviso-giro">
+          <rect x="15" y="6" width="18" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M21 10h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <p>Te recomiendo voltear el teléfono</p>
+    </div>
+  </div>
+
+  <!-- Mensajes que salen al tocar la hoja -->
+  <div class="relato" id="relato" aria-hidden="true">
+    <p class="relato-texto" id="relatoTexto"></p>
+  </div>
+
+  <!-- Dibujos reutilizables del arco (no se ven solos) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="lado-arco">
+        <rect x="8" y="-400" width="10" height="1000" fill="#f4a921" stroke="#d98a0b" stroke-width="1.5"/>
+        <rect x="3" y="584" width="20" height="16" rx="2" fill="#f4a921" stroke="#d98a0b" stroke-width="1.5"/>
+        <path d="M18 14 C78 40 100 170 62 282 L18 286 Z" fill="#fbeedd" stroke="#e3c9a4" stroke-width="1.5"/>
+        <path d="M30 70 C55 110 62 190 44 270" fill="none" stroke="#f3c6cf" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+        <path d="M32 40 C62 80 74 180 48 280" fill="none" stroke="#e3c9a4" stroke-width="1.2"/>
+        <path d="M18 298 L62 298 C66 380 112 470 100 585 C70 570 40 572 18 584 Z" fill="#fbeedd" stroke="#e3c9a4" stroke-width="1.5"/>
+        <path d="M26 306 C42 400 72 500 72 572" fill="none" stroke="#e3c9a4" stroke-width="1.2"/>
+        <path d="M44 306 C56 390 90 470 88 560" fill="none" stroke="#e3c9a4" stroke-width="1.2"/>
+        <rect x="14" y="282" width="52" height="16" rx="4" fill="#ef8fa8" stroke="#c9566f" stroke-width="1.5"/>
+      </g>
+      <g id="flor-rosa" stroke="#b94a64" stroke-width="1.2">
+        <circle cx="0" cy="-13" r="11" fill="#f08ea4"/><circle cx="12" cy="-4" r="11" fill="#f08ea4"/>
+        <circle cx="8" cy="11" r="11" fill="#f08ea4"/><circle cx="-8" cy="11" r="11" fill="#f08ea4"/>
+        <circle cx="-12" cy="-4" r="11" fill="#f08ea4"/><circle r="11" fill="#f7b7c4"/>
+        <path d="M-5 0 Q0 -7 6 -1 Q4 7 -3 5" fill="none"/>
+      </g>
+      <g id="flor-azul" stroke="#5f86b8" stroke-width="1.2">
+        <circle cx="0" cy="-13" r="11" fill="#bcd8f2"/><circle cx="12" cy="-4" r="11" fill="#bcd8f2"/>
+        <circle cx="8" cy="11" r="11" fill="#bcd8f2"/><circle cx="-8" cy="11" r="11" fill="#bcd8f2"/>
+        <circle cx="-12" cy="-4" r="11" fill="#bcd8f2"/><circle r="11" fill="#e3f0fb"/>
+        <circle r="4" fill="#6f8fbf"/>
+      </g>
+      <g id="hoja-arco" fill="#4fa36a" stroke="#2f7a4a" stroke-width="1.2">
+        <path d="M0 0 C10 -14 28 -14 36 -6 C26 6 10 8 0 0Z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- FINAL: pantalla blanca, arco, acta y firma -->
+  <section class="final" id="final" aria-hidden="true">
+    <div class="arco" aria-hidden="true">
+      <svg class="arco-lado arco-izq" viewBox="0 0 120 600" preserveAspectRatio="xMinYMax meet"><use href="#lado-arco"/></svg>
+      <svg class="arco-lado arco-der" viewBox="0 0 120 600" preserveAspectRatio="xMinYMax meet"><use href="#lado-arco"/></svg>
+      <svg class="arco-tope" viewBox="0 0 1000 90" preserveAspectRatio="none">
+        <path d="M0 70 Q500 -25 1000 70" fill="none" stroke="#d98a0b" stroke-width="12" vector-effect="non-scaling-stroke"/>
+        <path d="M0 70 Q500 -25 1000 70" fill="none" stroke="#f4a921" stroke-width="8" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <svg class="flores flores-centro" viewBox="-120 -60 240 110">
+        <use href="#hoja-arco" transform="translate(-34 12) rotate(200)"/>
+        <use href="#hoja-arco" transform="translate(34 12) rotate(-20)"/>
+        <use href="#hoja-arco" transform="translate(0 -22) rotate(-90)"/>
+        <use href="#flor-azul" transform="translate(-46 0) scale(1.1)"/>
+        <use href="#flor-azul" transform="translate(46 0) scale(1.1)"/>
+        <use href="#flor-rosa" transform="translate(0 -8) scale(1.3)"/>
+      </svg>
+      <svg class="flores flores-izq" viewBox="-50 -40 100 80">
+        <use href="#hoja-arco" transform="translate(-6 16) rotate(150)"/>
+        <use href="#flor-rosa" transform="translate(0 0)"/>
+        <use href="#flor-azul" transform="translate(-4 24) scale(.8)"/>
+      </svg>
+      <svg class="flores flores-der" viewBox="-50 -40 100 80">
+        <use href="#hoja-arco" transform="translate(-6 16) rotate(150)"/>
+        <use href="#flor-rosa" transform="translate(0 0)"/>
+        <use href="#flor-azul" transform="translate(-4 24) scale(.8)"/>
+      </svg>
+    </div>
+
+    <figure class="final-acta" id="finalActa">
+      <img id="actaImg" src="acta.jpeg" alt="Acta de matrimonio" draggable="false">
+      <div class="firma-zona" id="firmaZona"></div>
+      <canvas class="firma-sobre" id="firmaSobre"></canvas>
+    </figure>
+
+    <div class="final-botones" id="finalBotones" hidden>
+      <button type="button" class="btn-lupa" id="btnLupa" title="Agrandar el acta" aria-label="Agrandar el acta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="btn-firma" id="btnFirma">Firma</button>
+      <button type="button" id="btnGuardar" title="Guardar imagen" aria-label="Guardar imagen" hidden>&#11015;</button>
+      <button type="button" id="btnCompartir" title="Compartir" aria-label="Compartir" hidden>&#10150;</button>
+      <button type="button" id="btnRepetir" title="Repetir la firma" aria-label="Repetir la firma" hidden>&#8635;</button>
+    </div>
+
+    <div class="firmar" id="firmar" role="dialog" aria-label="Haz tu firma" aria-hidden="true">
+      <div class="firmar-caja">
+        <h2>Haz tu firma en esta &aacute;rea</h2>
+        <div class="firmar-area">
+          <canvas id="firmaLienzo"></canvas>
+        </div>
+        <div class="firmar-botones">
+          <button type="button" id="firmaCancelar">Cancelar</button>
+          <button type="button" id="firmaBorrar">Borrar</button>
+          <button type="button" id="firmaListo" disabled>Listo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cierre" id="cierre" aria-hidden="true">
+      <p class="cierre-texto" id="cierreTexto"></p>
+    </div>
+
+    <!-- Acta agrandada (lupa) -->
+    <div class="lupa-visor" id="lupaVisor" aria-hidden="true">
+      <button type="button" class="lupa-cerrar" id="lupaCerrar" aria-label="Cerrar">&#10005;</button>
+      <img id="lupaImg" alt="Acta de matrimonio ampliada" draggable="false">
+    </div>
+
+    <canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
+  </section>
+
+  <script src="script.js?v=6"></script>
+</body>
+</html>
