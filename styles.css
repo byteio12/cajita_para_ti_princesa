@@ -547,3 +547,11 @@ body {
   font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
   font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
 }
+
+/* ---------- Aviso al abrir la tapa: "enderezar el teléfono" (el giro al revés) ---------- */
+.aviso-inverso .aviso-giro { animation-name: enderezar-telefono; }
+@keyframes enderezar-telefono {
+  0%, 15%   { transform: rotate(-90deg); }
+  50%, 85%  { transform: rotate(0deg); }
+  100%      { transform: rotate(-90deg); }
+}
