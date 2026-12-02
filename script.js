@@ -378,24 +378,36 @@ relato.addEventListener("click", () => {
   if (despertar) despertar();
 });
 
-/* ---------- Aviso del inicio: "Recomendado voltear el teléfono" ---------- */
+/* ---------- Avisos de giro del teléfono ----------
+   Al inicio: "voltear el teléfono". Al abrir la tapa: lo contrario, "enderezar". */
 const DURACION_AVISO = 5000; // cuánto se queda la ventanita (milisegundos)
+const TEXTO_VOLTEAR = "Te recomiendo voltear el teléfono";
+const TEXTO_ENDEREZAR = "Te recomiendo enderezar el teléfono";
+const textoAviso = aviso.querySelector("p");
+let cerrarAvisoActual = null;
 
-function mostrarAviso() {
+function mostrarAviso(texto = TEXTO_VOLTEAR, inverso = false) {
+  if (cerrarAvisoActual) cerrarAvisoActual();
+  textoAviso.textContent = texto;
+  aviso.classList.toggle("aviso-inverso", inverso);
+
+  // Si ya giró el teléfono como se le recomienda, la ventanita se quita sola
+  const orientacion = window.matchMedia(inverso ? "(orientation: portrait)" : "(orientation: landscape)");
   let temporizador;
-  const cerrar = () => {
+  const alCambiar = (e) => { if (e.matches) cerrar(); };
+  function cerrar() {
     clearTimeout(temporizador);
     aviso.classList.remove("visible");
-  };
+    aviso.removeEventListener("click", cerrar);
+    orientacion.removeEventListener("change", alCambiar);
+    if (cerrarAvisoActual === cerrar) cerrarAvisoActual = null;
+  }
+  cerrarAvisoActual = cerrar;
 
-  setTimeout(() => aviso.classList.add("visible"), 200);
+  setTimeout(() => { if (cerrarAvisoActual === cerrar) aviso.classList.add("visible"); }, 200);
   temporizador = setTimeout(cerrar, DURACION_AVISO);
-
-  aviso.addEventListener("click", cerrar, { once: true });
-  // Si ya giró el teléfono, la ventanita se quita sola
-  window.matchMedia("(orientation: landscape)").addEventListener("change", (e) => {
-    if (e.matches) cerrar();
-  });
+  aviso.addEventListener("click", cerrar);
+  orientacion.addEventListener("change", alCambiar);
 }
 
 /* ---------- Abrir y cerrar el regalo ---------- */
@@ -445,6 +457,10 @@ regalo.addEventListener("animationend", (e) => {
     regalo.classList.add("abierto");
     abierto = true;
     regalo.setAttribute("aria-label", "Volver a poner la tapa");
+    // Con la tapa ya abierta, el aviso contrario: enderezar el teléfono (solo si está acostado)
+    if (window.matchMedia("(orientation: landscape)").matches) {
+      setTimeout(() => mostrarAviso(TEXTO_ENDEREZAR, true), 400);
+    }
   } else if (regalo.classList.contains("cerrando")) {
     regalo.classList.remove("cerrando");
     abierto = false;
@@ -590,6 +606,14 @@ function asegurarElementos() {
   border: 2px solid #c4546f; background: #fff6ea; color: #c4546f;
   font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
   font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+}
+
+/* ---------- Aviso al abrir la tapa: "enderezar el teléfono" (el giro al revés) ---------- */
+.aviso-inverso .aviso-giro { animation-name: enderezar-telefono; }
+@keyframes enderezar-telefono {
+  0%, 15%   { transform: rotate(-90deg); }
+  50%, 85%  { transform: rotate(0deg); }
+  100%      { transform: rotate(-90deg); }
 }`;
     document.head.appendChild(st);
   }
